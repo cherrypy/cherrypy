@@ -387,11 +387,18 @@ Here is a quick rundown of the "hook points" that you can hang your tools on:
  * **"before_request_body"** - Tools that are hooked up here run right before the
    request body would be processed.
  * **"before_handler"** - Right before the request.handler (the :term:`exposed` callable
-   that was found by the dispatcher) is called.
+   that was found by the dispatcher) is called. Note that ``before_handler``
+   is skipped if an exception (such as
+   :class:`HTTPError <cherrypy._cperror.HTTPError>` or
+   :class:`HTTPRedirect <cherrypy._cperror.HTTPRedirect>`) is raised during an
+   earlier stage, such as ``before_request_body`` or request body processing.
  * **"before_finalize"** - This hook is called right after the page handler has been
    processed and before CherryPy formats the final response object. It helps
    you for example to check for what could have been returned by your page
-   handler and change some headers if needed.
+   handler and change some headers if needed. It also runs when an
+   :class:`HTTPError <cherrypy._cperror.HTTPError>` or
+   :class:`HTTPRedirect <cherrypy._cperror.HTTPRedirect>` is raised, even if
+   ``before_handler`` was skipped.
  * **"on_end_resource"** - Processing is complete - the response is ready to be
    returned. This doesn't always mean that the request.handler (the exposed
    page handler) has executed! It may be a generator. If your tool absolutely
@@ -483,7 +490,10 @@ you will probably want a class-based approach:
             cherrypy.request._time = time.time()
 
         def end_timer(self):
-            duration = time.time() - cherrypy.request._time
+            start_time = getattr(cherrypy.request, '_time', None)
+            if start_time is None:
+                return
+            duration = time.time() - start_time
             cherrypy.log("Page handler took %.4f" % duration)
 
     cherrypy.tools.timeit = TimingTool()
@@ -491,7 +501,11 @@ you will probably want a class-based approach:
 This tool computes the time taken by the page handler
 for a given request. It stores the time at which the handler
 is about to get called and logs the time difference
-right after the handler returned its result.
+right after the handler returned its result. Because
+``before_finalize`` still runs when an ``HTTPError`` or
+``HTTPRedirect`` aborts request processing before ``start_timer``
+executes (for example during request body processing), ``end_timer``
+checks whether ``_time`` was set before computing the duration.
 
 The import bits is that the :class:`cherrypy.Tool <cherrypy._cptools.Tool>` constructor
 allows you to register to a hook point but, to attach the
