@@ -5,10 +5,6 @@
 .. image:: https://img.shields.io/pypi/v/cherrypy.svg
    :target: https://pypi.org/project/cherrypy
 
-.. image:: https://tidelift.com/badges/package/pypi/CherryPy
-   :target: https://tidelift.com/subscription/pkg/pypi-cherrypy?utm_source=pypi-cherrypy&utm_medium=readme
-   :alt: CherryPy is available as part of the Tidelift Subscription
-
 .. image:: https://img.shields.io/badge/Python%203%20only-pip%20install%20%22%3E%3D18.0.0%22-%234da45e.svg
    :target: https://python3statement.org/
 
@@ -91,17 +87,6 @@ Additionally:
 If the docs are insufficient to address your needs, the CherryPy
 community has several `avenues for support
 <https://docs.cherrypy.dev/en/latest/support.html>`_.
-
-For Enterprise
---------------
-
-CherryPy is available as part of the Tidelift Subscription.
-
-The CherryPy maintainers and the maintainers of thousands of other packages
-are working with Tidelift to deliver one enterprise subscription that covers
-all of the open source you use.
-
-`Learn more <https://tidelift.com/subscription/pkg/pypi-cherrypy?utm_source=pypi-cherrypy&utm_medium=referral&utm_campaign=github>`_.
 
 Contributing
 ------------
