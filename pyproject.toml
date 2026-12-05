@@ -62,7 +62,6 @@ Homepage = "https://cherrypy.dev"
 "Docs: RTD" = "https://docs.cherrypy.dev"
 "GitHub: issues" = "https://github.com/cherrypy/cherrypy/issues"
 "GitHub: repo" = "https://github.com/cherrypy/cherrypy"
-"Tidelift: funding" = "https://tidelift.com/subscription/pkg/pypi-cherrypy?utm_source=pypi-cherrypy&utm_medium=referral&utm_campaign=pypi"
 
 [project.readme]
 file = "README.rst"
