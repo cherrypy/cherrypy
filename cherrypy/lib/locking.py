@@ -1,6 +1,6 @@
 """Lock acquisition helpers."""
 
-import datetime
+import datetime as dt
 
 
 class NeverExpires(object):
@@ -22,14 +22,14 @@ class Timer(object):
     def after(cls, elapsed):
         """Return a timer that will expire after `elapsed` passes."""
         return cls(
-            datetime.datetime.now(datetime.timezone.utc) + elapsed,
+            dt.datetime.now(dt.timezone.utc) + elapsed,
         )
 
     def expired(self):
         """Check whether the timer has expired."""
         return (
-            datetime.datetime.now(
-                datetime.timezone.utc,
+            dt.datetime.now(
+                dt.timezone.utc,
             )
             >= self.expiration
         )

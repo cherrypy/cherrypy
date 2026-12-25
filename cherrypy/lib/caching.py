@@ -34,7 +34,7 @@ instance by providing them in config. The above sets the
 :attr:`delay<cherrypy.lib.caching.MemoryCache.delay>` attribute, for example.
 """
 
-import datetime
+import datetime as dt
 import sys
 import threading
 import time
@@ -481,7 +481,7 @@ def expires(secs=0, force=False, debug=False):
     else:
         if debug:
             cherrypy.log('request is cacheable', 'TOOLS.EXPIRES')
-        if isinstance(secs, datetime.timedelta):
+        if isinstance(secs, dt.timedelta):
             secs = (86400 * secs.days) + secs.seconds
 
         if secs == 0:

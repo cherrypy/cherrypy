@@ -92,7 +92,7 @@ class Application(object):
     """
 
     @property
-    def script_name(self):  # noqa: D401; irrelevant for properties
+    def script_name(self):  # noqa: D401  # irrelevant for properties
         """The URI "mount point" for this app.
 
         A mount point is that portion of the URI which is constant for

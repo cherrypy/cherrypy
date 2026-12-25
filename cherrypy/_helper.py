@@ -346,7 +346,7 @@ class _ClassPropertyDescriptor(object):
         return self.fget.__get__(obj, klass)()
 
 
-def classproperty(func):  # noqa: D401; irrelevant for properties
+def classproperty(func):  # noqa: D401  # irrelevant for properties
     """Decorator like classmethod to implement a static class property."""
     if not isinstance(func, (classmethod, staticmethod)):
         func = classmethod(func)

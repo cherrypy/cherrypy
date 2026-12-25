@@ -13,6 +13,11 @@ v(next)
   Code hooks that make the agent ask before silencing checks or
   changing license terms.
 
+* :pr:`2105`: Ruff no longer asks to turn ``noqa`` comments into
+  ``ruff:ignore`` ones, so the suppression codes stay readable by
+  the other linters
+  -- steered by :user:`webknjaz`, typed by a robot that errs.
+
 v18.10.0
 --------
 

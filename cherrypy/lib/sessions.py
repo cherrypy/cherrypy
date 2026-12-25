@@ -102,7 +102,7 @@ Maybe FF doesn't trust system time.
 """
 
 import sys
-import datetime
+import datetime as dt
 import os
 import time
 import threading
@@ -215,7 +215,7 @@ class Session(object):
         Other session providers can override this to use alternative,
         possibly timezone aware, versions of 'now'.
         """
-        return datetime.datetime.now()
+        return dt.datetime.now()
 
     def regenerate(self):
         """Replace the current session (with a new id)."""
@@ -266,7 +266,7 @@ class Session(object):
             # If session data has never been loaded then it's never been
             #   accessed: no need to save it
             if self.loaded:
-                t = datetime.timedelta(seconds=self.timeout * 60)
+                t = dt.timedelta(seconds=self.timeout * 60)
                 expiration_time = self.now() + t
                 if self.debug:
                     cherrypy.log(
@@ -526,8 +526,8 @@ class FileSession(Session):
 
         # validate self.lock_timeout
         if isinstance(self.lock_timeout, (int, float)):
-            self.lock_timeout = datetime.timedelta(seconds=self.lock_timeout)
-        if not isinstance(self.lock_timeout, (datetime.timedelta, type(None))):
+            self.lock_timeout = dt.timedelta(seconds=self.lock_timeout)
+        if not isinstance(self.lock_timeout, (dt.timedelta, type(None))):
             raise ValueError(
                 'Lock timeout must be numeric seconds '
                 'or a timedelta instance.',

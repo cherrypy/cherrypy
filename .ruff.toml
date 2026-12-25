@@ -22,6 +22,7 @@ ignore = [
 
   "A001",  # builtin-variable-shadowing  # FIXME
   "A002",  # builtin-argument-shadowing  # FIXME / noqa
+  "A003",  # builtin-attribute-shadowing  # FIXME
 
   # FIXME: These `flake8-annotations` errors need fixing and removal
   # ANN001: Missing type annotation for function argument 'argv'
@@ -73,6 +74,7 @@ ignore = [
   "D102",  # undocumented-public-method  # FIXME
   "D103",  # undocumented-public-function  # FIXME
   "D401",  # non-imperative-mood  # FIXME
+  "D421",  # property-docstring-starts-with-verb  # FIXME
 
   # Refs:
   # * https://github.com/astral-sh/ruff/issues/6606
@@ -120,6 +122,7 @@ ignore = [
 
   "ISC002",  # multi-line-implicit-string-concatenation  # FIXME
   "ISC003",  # explicit-string-concatenation  # FIXME
+  "ISC004",  # implicit-string-concatenation-in-collection-literal  # FIXME
 
   "N801",  # invalid-class-name  # FIXME / noqa
   "N802",  # invalid-function-name  # FIXME
@@ -167,6 +170,7 @@ ignore = [
   "PLW0120",  # useless-else-on-loop  # FIXME
   "PLW0602",  # global-variable-not-assigned  # FIXME
   "PLW0603",  # global-statement  # FIXME
+  "PLW0717",  # too-many-statements-in-try-clause  # FIXME
   "PLW1514",  # unspecified-encoding  # FIXME
   "PLW2901",  # redefined-loop-name  # FIXME
   "PLW3201",  # bad-dunder-method-name  # FIXME
@@ -208,6 +212,9 @@ ignore = [
 
   "RSE102",  # unnecessary-paren-on-raise-exception  # FIXME
 
+  # Ref: https://github.com/astral-sh/ruff/issues/12491
+  "pytest-fixture-autouse",  # controversial; the rule has no code
+
   "RUF005",  # collection-literal-concatenation  # FIXME
   "RUF012",  # mutable-class-default  # FIXME
   "RUF021",  # parenthesize-chained-operators  # FIXME
@@ -219,8 +226,11 @@ ignore = [
   "RUF048",  # map-int-version-parsing  # FIXME
   "RUF052",  # used-dummy-variable  # FIXME
   "RUF059",  # unused-unpacked-variable  # FIXME
+  "RUF067",  # non-empty-init-module  # FIXME
   "RUF100",  # Ruff doesn't know about WPS
   "RUF102",  # Ruff doesn't know about WPS
+  "RUF105",  # noqa-comments  # other linters share `noqa` codes
+  "RUF106",  # rule-codes-in-suppression-comments  # same, for `ruff:ignore`
 
   "S101",  # assert  # FIXME
   "S102",  # exec-builtin  # FIXME
@@ -249,6 +259,8 @@ ignore = [
   "SLF001",  # private-member-access  # FIXME / noqa
 
   "SLOT000",  # no-slots-in-str-subclass  # FIXME
+
+  "unnecessary-reversed-call-around-sorted",  # FIXME; the rule has no code
 
   "T201",  # print  # FIXME
   "T203",  # p-print  # FIXME
