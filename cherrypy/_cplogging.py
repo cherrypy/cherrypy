@@ -110,7 +110,7 @@ used ''instead'' of the default, simple handlers outlined above (so don't set
 the "log.error_file" config entry, for example).
 """
 
-import datetime
+import datetime as dt
 import logging
 import os
 import sys
@@ -303,7 +303,7 @@ class LogManager(object):
 
     def time(self):
         """Return now() in Apache Common Log Format (no timezone)."""
-        now = datetime.datetime.now()
+        now = dt.datetime.now()
         monthnames = [
             'jan',
             'feb',
@@ -492,7 +492,7 @@ class LazyRfc3339UtcTime(object):
 
     def __str__(self):
         """Return datetime in RFC3339 UTC Format."""
-        iso_formatted_now = datetime.datetime.now(
-            datetime.timezone.utc,
+        iso_formatted_now = dt.datetime.now(
+            dt.timezone.utc,
         ).isoformat('T')
         return f'{iso_formatted_now!s}Z'
