@@ -1,6 +1,10 @@
 v(next)
 -------
 
+* Removed the Tidelift references from the README, docs, and
+  funding config
+  -- by :user:`julianz-`.
+
 * Dropped support for Python 3.6, 3.7 and 3.8
   -- by :user:`webknjaz`.
 
