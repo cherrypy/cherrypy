@@ -9,11 +9,11 @@
    :target: https://tidelift.com/subscription/pkg/pypi-cherrypy?utm_source=pypi-cherrypy&utm_medium=readme
    :alt: CherryPy is available as part of the Tidelift Subscription
 
-.. image:: https://img.shields.io/badge/Python%203%20only-pip%20install%20%22%3E%3D18.0.0%22-%234da45e.svg
-   :target: https://python3statement.org/
+.. image:: https://img.shields.io/github/issues/cherrypy/cherrypy/good%20first%20issue?style=flat&logo=github&logoColor=green&label=Good%20First%20issues
+   :target: https://github.com/cherrypy/cherrypy/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22
 
-.. image:: https://img.shields.io/badge/Python%203%20and%202-pip%20install%20%22%3C18.0.0%22-%2349a7e9.svg
-   :target: https://python3statement.org/#sections40-timeline
+.. image:: https://img.shields.io/github/issues/cherrypy/cherrypy/help%20wanted?style=flat&logo=github&logoColor=b545d1&label=%22Help%20Wanted%22%20issues
+   :target: https://github.com/cherrypy/cherrypy/issues?q=is%3Aopen+is%3Aissue+label%3A%22help+wanted%22
 
 
 
@@ -30,7 +30,7 @@
    :target: https://gitter.im/cherrypy/cherrypy
 
 .. image:: https://img.shields.io/badge/license-BSD-blue.svg?maxAge=3600
-   :target: https://pypi.org/project/cheroot
+   :target: https://pypi.org/project/cherrypy
 
 .. image:: https://img.shields.io/pypi/pyversions/cherrypy.svg
    :target: https://pypi.org/project/cherrypy
